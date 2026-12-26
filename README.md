@@ -5,7 +5,8 @@ Brett Powell's personal site and resume, served as static files by Cloudflare.
 ## Layout
 
 - `public/` is everything that gets published. There is no build step.
-  - `index.html`, `Management.html`, `OnAI.html`, `Influences.html` are self-contained page bundles (fonts, React and page content are packed inside each file).
+  - `index.html`, `Management.html`, `OnAI.html`, `Influences.html` are plain HTML pages. Edit them directly; the header and footer are repeated in each one.
+  - `site.css` styles every page. `fonts/` holds Archivo; Newsreader loads from Google Fonts.
   - `Brett-Powell-Resume.pdf` is the downloadable resume.
   - `og-image.png`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` are the share preview and icons.
   - `_headers`, `404.html`, `robots.txt`, `sitemap.xml` are Cloudflare and crawler support files.

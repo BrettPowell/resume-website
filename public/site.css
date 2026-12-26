@@ -1,0 +1,95 @@
+@font-face { font-family: Archivo; src: url(/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+:root {
+  --deep: #143029; --page: #f0f3f1; --band: #dfe8e3; --box: #fff;
+  --ink: #14241f; --text: #2a3833; --muted: #54635d; --edge: #d3dcd7; --edge-band: #cbd8d1;
+  --accent: #1d6350; --on-deep: #d3e0db; --on-deep-muted: #bfd6cd;
+  --serif: Newsreader, Georgia, "Times New Roman", serif; --sans: Archivo, system-ui, sans-serif;
+  /* One light source, from above. Only the .lift panel and the portrait are raised. */
+  --raised: 0 1px 2px hsl(165 35% 15% / .08), 0 6px 8px hsl(165 35% 15% / .07), 0 18px 24px hsl(165 35% 15% / .08), 0 40px 56px hsl(165 35% 15% / .1);
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { position: relative; font: 400 16.5px/1.6 var(--sans); color: var(--text); background: var(--page) }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); line-height: 1.18; letter-spacing: -.01em; text-wrap: balance }
+h1 { font-size: clamp(38px, 4.6vw, 54px); letter-spacing: -.02em }
+h2 { font-size: clamp(26px, 2.8vw, 33px); margin-bottom: 20px }
+h3 { font-size: 20px }
+ul, ol, dl { list-style: none; padding: 0 } dd, figure, blockquote { margin: 0 }
+img { display: block; max-width: 100%; height: auto }
+a { color: var(--accent); text-underline-offset: .18em }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.top :focus-visible, .hero :focus-visible { outline-color: #fff }
+.wrap { max-width: 1140px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px) }
+.skip { position: absolute; left: -999px; top: 0; padding: 12px 20px; background: #fff; z-index: 3 } .skip:focus { left: 0 }
+
+/* Header: sits over the backdrop */
+.top { position: absolute; inset: 0 0 auto; z-index: 1 }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 24px; padding-block: 14px }
+.top a { color: #fff; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px }
+.top nav, .top .ext { display: flex; column-gap: 24px } .top .ext { padding-left: 24px; border-left: 1px solid #ffffff40 }
+.top nav a:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px }
+.top .name { font: 600 20px/1 var(--serif); margin-right: auto }
+
+/* Backdrop */
+.hero { color: var(--on-deep); padding: 100px 0 190px; background: linear-gradient(118deg, transparent 0 58%, #ffffff0b 58% 74%, #ffffff14 74%), linear-gradient(200deg, #23524a, var(--deep) 62%) }
+.hero h1 { color: #fff }
+.hero .intro { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: clamp(28px, 6vw, 80px); align-items: center }
+.hero .about { max-width: 62ch; margin-top: 18px; font-size: 17.5px }
+.kick { font-weight: 600; font-size: 15.5px; color: var(--accent); margin-bottom: 10px } .hero .title .kick { color: var(--on-deep-muted); font-size: 16px; margin: 0 0 10px }
+.soft { font-weight: 400; color: var(--muted); font-size: .72em; letter-spacing: 0 }
+.hero .photo { width: 100%; border-radius: 10px; box-shadow: 0 2px 3px hsl(165 50% 5% / .3), 0 8px 12px hsl(165 50% 5% / .25), 0 24px 36px hsl(165 50% 5% / .3) }
+.hero .title { padding-top: 24px } .hero .title h1 { max-width: 18em } .hero .title p { max-width: 62ch; margin-top: 18px; font-size: 18px }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #ffffff66; border-radius: 6px; font-weight: 600; text-decoration: none; color: #fff }
+.btn:hover { border-color: #fff; background: #ffffff14 } .btn.main { background: #fff; border-color: #fff; color: var(--deep) } .btn.main:hover { background: var(--band) }
+
+/* Raised panel: the one focal point on each page */
+.lift { position: relative; margin-top: -130px; background: var(--box); border-radius: 14px; padding: clamp(20px, 3.4vw, 44px); box-shadow: var(--raised) }
+main > section { margin-top: 64px } main > section.lead { margin-top: 0 } main > .hero { margin-top: 0 }
+.tint { background: var(--band); border-block: 1px solid var(--edge-band); padding-block: 56px }
+.box { background: var(--box); border: 1px solid var(--edge); border-radius: 10px; padding: 26px }
+.more { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; font-weight: 600 }
+
+/* Lists: career, range, principles, books */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px 48px }
+.rows > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6px 40px; padding: 20px 0; border-top: 1px solid var(--edge) }
+.rows > li:first-child, .range div:first-child { border: 0; padding-top: 0 } .rows > li:last-child { padding-bottom: 0 }
+.rows .sub { color: var(--muted); font-size: 15.5px }
+.range div { padding: 12px 0; border-top: 1px solid var(--edge) } .range dt { font-weight: 600; color: var(--ink) } .range dd { color: var(--muted) }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px } .pair h3 { margin-bottom: 8px }
+
+.career h3 { font-size: 21px } .career .sub { margin-top: 4px; font-variant-numeric: tabular-nums; font-size: 14.5px }
+.points li { position: relative; padding-left: 18px } .points li + li { margin-top: 8px }
+.points li::before { content: ""; position: absolute; left: 0; top: .66em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent) }
+.numd { display: flex; gap: 14px; align-items: baseline } .numd h2 { font-size: 21px; margin: 0 } .num { color: var(--accent); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums }
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px } .skills .box { padding: 20px } .skills h3 { margin-bottom: 6px }
+.reads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px } .reads .box { padding: 20px } .reads h3 { margin-bottom: 6px }
+.after span { font-weight: 400 }
+
+/* Recommendations */
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px } .quotes figure:first-child { grid-column: 1 / -1 }
+blockquote { font: 400 18px/1.55 var(--serif); color: var(--ink) } .quotes figure:first-child blockquote { font-size: 21px }
+figcaption { margin-top: 16px; font-size: 15px; line-height: 1.45; color: var(--muted) } figcaption b { display: block; color: var(--ink) }
+
+/* Reading pages */
+.prose { max-width: 66ch; margin-inline: auto; font-size: 17.5px; line-height: 1.68 }
+.prose p + p { margin-top: 20px } .prose h2 { font-size: 27px; margin: 46px 0 14px }
+.through { font: 500 clamp(23px, 2.8vw, 31px)/1.35 var(--serif); color: var(--ink); max-width: 28em; text-wrap: balance }
+.body p + p { margin-top: 16px } .body p { max-width: 66ch } .body .more { margin-top: 24px }
+
+/* Footer */
+.foot { margin-top: 72px; background: var(--deep); color: var(--on-deep) }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; padding-block: 40px }
+.foot .brand { font: 600 22px/1.3 var(--serif); color: #fff } .foot a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere }
+.foot ul { display: flex; flex-wrap: wrap; column-gap: 28px } .foot :focus-visible { outline-color: #fff }
+
+@media (max-width: 900px) {
+  .two { grid-template-columns: minmax(0, 1fr) } .skills { grid-template-columns: 1fr 1fr } .reads { grid-template-columns: minmax(0, 1fr) }
+  .top .ext { display: none }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: 124px } .hero.inner { padding-top: 112px }
+  .hero .intro { grid-template-columns: minmax(0, 1fr) } .hero .photo { width: 130px; order: -1 } .hero .title { padding-top: 8px }
+  .top .name { width: 100%; min-height: 40px } .top nav { width: 100%; justify-content: space-between; column-gap: 12px } .top .wrap { padding-block: 8px }
+  .rows > li, .quotes, .pair, .skills { grid-template-columns: minmax(0, 1fr) } .box { padding: 20px }
+}
