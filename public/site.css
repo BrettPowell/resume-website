@@ -28,6 +28,7 @@ a { color: var(--accent); text-underline-offset: .18em }
 .top a { color: #fff; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px }
 .top nav, .top .ext { display: flex; column-gap: 24px } .top .ext { padding-left: 24px; border-left: 1px solid #ffffff40 }
 .top nav a:hover, .top [aria-current] { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px }
+.dl { width: 16px; height: 16px; margin-left: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .top .name { font: 600 20px/1 var(--serif); margin-right: auto }
 
 /* Backdrop */
